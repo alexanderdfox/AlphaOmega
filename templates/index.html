@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superbook Observer Bot - Robot Biblical Witness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="logo">
+                <h1 class="glow">🤖 Superbook Observer Bot</h1>
+                <h2 class="subtitle">Robot Witness to Biblical Events</h2>
+            </div>
+            
+            <div class="hero-content">
+                <p class="tagline">Observe biblical events as a learning robot who can only witness current events in real-time!</p>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="icon">📜</div>
+                        <h3>Real-Time Observation</h3>
+                        <p>Witness biblical events as they happen NOW</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">👥</div>
+                        <h3>Multi-Robot Network</h3>
+                        <p>Share observations with other learning robots</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">⏰</div>
+                        <h3>Current Events Only</h3>
+                        <p>You can ONLY see what's happening NOW</p>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Log In</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-secondary">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

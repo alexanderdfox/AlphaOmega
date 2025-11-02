@@ -1,0 +1,20 @@
+Superbook Time Travel Adventure
+Educational Game
+
+Copyright 2024
+
+This game is inspired by the Superbook TV series and created for educational purposes.
+
+DISCLAIMER:
+This is an independent educational game project inspired by Superbook.
+Superbook is a trademark of CBN (Christian Broadcasting Network).
+
+OPENAI USAGE:
+This game requires an OpenAI API key. Users are responsible for their own API usage and costs.
+
+USAGE:
+Free for personal and educational use.
+
+NO WARRANTY:
+This software is provided "as is" without warranty of any kind.
+

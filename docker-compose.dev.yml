@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  superbook-mmo:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: superbook-mmo-dev
+    ports:
+      - "8000:5000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key}
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount entire project for hot reload
+      - ./app.py:/app/app.py
+      - ./models:/app/models
+      - ./game_logic:/app/game_logic
+      - ./utils:/app/utils
+      - ./templates:/app/templates
+      - ./static:/app/static
+      # Persist data
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - superbook-network
+
+networks:
+  superbook-network:
+    driver: bridge
+

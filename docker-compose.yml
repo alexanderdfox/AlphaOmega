@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  superbook-mmo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: superbook-mmo
+    ports:
+      - "8000:5000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SECRET_KEY=${SECRET_KEY:-superbook-mmo-secret-key-change-in-production}
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Persist database data
+      - ./data:/app/data
+      # Mount logs if needed
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(); s.connect(('localhost', 5000)); s.close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - superbook-network
+
+networks:
+  superbook-network:
+    driver: bridge
+

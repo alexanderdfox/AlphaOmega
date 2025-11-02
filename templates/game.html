@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Robot {{ username }} - Superbook Observer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1 class="logo-text">🤖 Superbook Observer Bot</h1>
+                <span class="online-indicator">
+                    <span class="dot"></span>
+                    <span id="onlineCount">0</span> online
+                </span>
+            </div>
+            <div class="header-right">
+                <span class="player-name">{{ username }}</span>
+                <button onclick="showAccountMenu()" class="btn btn-small">Account</button>
+                <a href="{{ url_for('logout') }}" class="btn btn-small">Logout</a>
+            </div>
+        </header>
+        
+        <div class="game-main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Your Stats</h3>
+                    <div class="stat-box">
+                        <div class="stat-item">
+                            <span class="stat-label">Wisdom</span>
+                            <span id="wisdomStat" class="stat-value">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Faith</span>
+                            <span id="faithStat" class="stat-value">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Stories</span>
+                            <span id="storiesStat" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Points</span>
+                            <span id="pointsStat" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Progress</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="btn btn-secondary btn-block" onclick="displayCollectedLessons()">
+                            📚 Collection
+                        </button>
+                        <button class="btn btn-secondary btn-block" onclick="displayAchievements()">
+                            🏆 Achievements
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>World</h3>
+                    <div id="worldInfo" class="world-info">
+                        <p>Current Era: <span id="currentEra">Loading...</span></p>
+                        <p>Active Stories: <span id="activeStories">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Online Players</h3>
+                    <div id="onlinePlayers" class="players-list"></div>
+                </div>
+            </aside>
+            
+            <!-- Main Game Area -->
+            <main class="game-content">
+                <div id="gameView" class="game-view">
+                    <div class="welcome-screen">
+                        <h2>🤖 Welcome, Robot Observer! ⏰</h2>
+                        <p>Choose a biblical era to begin observing current events</p>
+                        
+                        <div class="era-selector">
+                            <button class="era-btn era-btn-large" onclick="showAllBooks()" style="grid-column: 1 / -1; font-size: 1.3rem; padding: 30px;">
+                                📚 ANY TIME PERIOD - All Bible Books
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Creation')">
+                                🌍 Creation Era
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Early History')">
+                                📖 Early History
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Exodus')">
+                                🔥 Exodus Era
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Promised Land')">
+                                🏔️ Promised Land
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('United Kingdom')">
+                                👑 United Kingdom
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Gospels')">
+                                ✝️ Gospels
+                            </button>
+                            <button class="era-btn" onclick="showStorySelection('Early Church')">
+                                ⛪ Early Church
+                            </button>
+                            <button class="era-btn" onclick="showCustomStory()">
+                                ✨ Custom Verse
+                            </button>
+                        </div>
+                        
+                        <div class="custom-story-form" id="customStoryForm" style="display: none;">
+                            <h3>Travel to Any Bible Verse</h3>
+                            <div class="form-row">
+                                <input type="text" id="customBook" placeholder="Book (e.g., Genesis)" class="form-input">
+                                <input type="number" id="customChapter" placeholder="Chapter" class="form-input">
+                            </div>
+                            <input type="text" id="customContext" placeholder="Context (optional)" class="form-input">
+                            <button class="btn btn-primary" onclick="startCustomStory()">Begin Adventure</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Chat -->
+            <aside class="chat-sidebar">
+                <div class="chat-header">
+                    <h3>World Chat 💬</h3>
+                </div>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type a message..." class="chat-input">
+                    <button onclick="sendChatMessage()" class="btn btn-small">Send</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/game_enhanced.js') }}"></script>
+</body>
+</html>
+

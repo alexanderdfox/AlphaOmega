@@ -1,0 +1,58 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+*.db
+data/
+*.log
+.env
+.env.*
+.DS_Store
+*.swp
+*.swo
+
+# Docker secrets
+.docker/
+*.pem
+*.key
+credentials.json
+
+# Environment files
+.env.local
+.env.production
+.env.development
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Database
+instance/
+superbook_mmo.db
+*.sqlite
+*.sqlite3
+
+# Docker secrets (NEVER commit actual secrets!)
+docker-secrets.yml
+*.secrets
+env.secrets
